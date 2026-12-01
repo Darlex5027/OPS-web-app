@@ -73,7 +73,7 @@ function fetchRenderTabla() {
 	})
 		.then(function (respuesta) {
 			if (!respuesta.ok) {  // Captura errores HTTP (404, 500, etc.)
-				lanzarToast(`Fallo en la solicitud de la tabla solicitada`, "error");
+				lanzarToast(respuesta.error, "error");
 				return Promise.reject(new Error('HTTP error'));
 			}
 			return respuesta.json();
